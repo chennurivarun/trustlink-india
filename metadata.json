@@ -1,0 +1,7 @@
+{
+  "name": "TrustLink India - Employee History Platform",
+  "description": "A high-trust employee verification and history platform for the Indian workforce. Features EUID-based lookups, structured references, and DPDP-compliant consent management.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

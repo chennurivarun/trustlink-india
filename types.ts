@@ -19,15 +19,25 @@ export enum VerificationStatus {
 }
 
 export enum EmploymentLinkStatus {
-  PENDING_CONFIRMATION = 'PENDING_CONFIRMATION',
-  ACTIVE = 'ACTIVE',
-  EXITED = 'EXITED'
+  PENDING_EMPLOYEE_CONFIRMATION = 'PENDING_EMPLOYEE_CONFIRMATION',
+  PENDING_HR_EVIDENCE = 'PENDING_HR_EVIDENCE',
+  VERIFIED_ACTIVE = 'VERIFIED_ACTIVE',
+  EXITED = 'EXITED',
+  EXITED_SYSTEM_CLOSED = 'EXITED_SYSTEM_CLOSED'
 }
 
 export enum ReviewType {
-  MONTHLY = 'MONTHLY',
   EXIT = 'EXIT',
-  QUARTERLY = 'QUARTERLY'
+  MILESTONE = 'MILESTONE',
+  INCIDENT = 'INCIDENT'
+}
+
+export enum MilestoneType {
+  PROBATION = 'PROBATION',
+  PROMOTION = 'PROMOTION',
+  PIP = 'PIP',
+  DISCIPLINARY = 'DISCIPLINARY',
+  TRANSFER = 'TRANSFER'
 }
 
 export enum IncidentSeverity {
@@ -87,9 +97,17 @@ export interface EmployeeProfile {
   id: string;
   euid: string;
   fullName: string;
+  email: string;
+  phone: string;
+  dateOfBirth: string;
+  summary: string;
+  onboardingComplete: boolean;
+  skills: string[];
   panVerified: boolean;
   panLast4: string;
+  panName: string;
   aadhaarVerified: boolean;
+  aadhaarName: string;
   addressVerified: boolean;
   currentAddress: Address;
   overallRating: number;
@@ -119,6 +137,8 @@ export interface EmployerReview {
   };
   rehireEligible: 'YES' | 'NO' | 'CONDITIONAL';
   feedback: string;
+  milestoneType?: MilestoneType;
+  reasonTags?: string[];
   actionPlan?: string;
   exitReason?: ExitReason;
   status: VerificationStatus;
@@ -154,7 +174,15 @@ export interface IncidentReport {
   actionTaken: string;
   evidenceProvided: boolean;
   internalApprover: string;
-  status: 'PENDING_VALIDATION' | 'VALIDATED' | 'REJECTED';
+  status: 'UNDER_REVIEW' | 'APPROVED' | 'REJECTED' | 'DISPUTED';
+}
+
+export enum EmploymentType {
+  FULL_TIME = 'FULL_TIME',
+  PART_TIME = 'PART_TIME',
+  CONTRACT = 'CONTRACT',
+  CONSULTANT = 'CONSULTANT',
+  INTERN = 'INTERN'
 }
 
 export interface RosterEmployee {
@@ -163,6 +191,7 @@ export interface RosterEmployee {
   euid: string;
   fullName: string;
   role: string;
+  employmentType?: EmploymentType; // Default to FULL_TIME if undefined
   branchId: string;
   startDate: string;
   status: EmploymentLinkStatus;

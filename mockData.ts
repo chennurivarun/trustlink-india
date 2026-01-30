@@ -10,7 +10,16 @@ import {
   EmploymentLinkStatus,
   EmployeeToOrgReview,
   EmploymentType,
-  MilestoneType
+  MilestoneType,
+  OrgStatus,
+  SupportTicket,
+  SupportTicketType,
+  TicketStatus,
+  ExitReason,
+  AdminAction,
+  SavedCandidate,
+  CandidateStage,
+  CandidateNote
 } from './types';
 
 export const MOCK_ORGS: Organization[] = [
@@ -30,7 +39,8 @@ export const MOCK_ORGS: Organization[] = [
       incidentApprovalRate: 98,
       raterCredibility: 'HIGH',
       verificationDate: '2024-01-15'
-    }
+    },
+    status: OrgStatus.ACTIVE
   },
   {
     id: 'org-2',
@@ -48,7 +58,164 @@ export const MOCK_ORGS: Organization[] = [
       incidentApprovalRate: 85,
       raterCredibility: 'MEDIUM',
       verificationDate: '2023-11-20'
+    },
+    status: OrgStatus.ACTIVE
+  },
+  {
+    id: 'org-3',
+    name: 'Fraudulent Dealer X',
+    type: 'DEALER',
+    gstin: '29BADDE1234F1Z1',
+    verificationStatus: VerificationStatus.REJECTED,
+    status: OrgStatus.BANNED,
+    trustScore: 10,
+    branches: [{ id: 'br-5', name: 'Ghost Office', address: 'Unknown', city: 'Mumbai' }],
+    reputation: {
+      employeeSatisfaction: 1.0,
+      onTimeSalary: 'POOR',
+      disputeRate: 90,
+      incidentApprovalRate: 0,
+      raterCredibility: 'LOW',
+      verificationDate: '2024-05-01'
     }
+  },
+  {
+    id: 'org-4',
+    name: 'Elite Honda Motors',
+    type: 'DEALER',
+    gstin: '27AAECH4567B1Z3',
+    dealerCode: 'H-MUM-08',
+    verificationStatus: VerificationStatus.VERIFIED,
+    trustScore: 92,
+    branches: [
+      { id: 'br-6', name: 'Andheri Showroom', address: 'Link Road', city: 'Mumbai' },
+      { id: 'br-7', name: 'Bandra Branch', address: 'Carter Road', city: 'Mumbai' }
+    ],
+    reputation: {
+      employeeSatisfaction: 4.6,
+      onTimeSalary: 'ALWAYS',
+      disputeRate: 1,
+      incidentApprovalRate: 99,
+      raterCredibility: 'HIGH',
+      verificationDate: '2024-02-10'
+    },
+    status: OrgStatus.ACTIVE
+  },
+  {
+    id: 'org-5',
+    name: 'Premier Toyota',
+    type: 'BOTH',
+    gstin: '29AAPTY8901C1Z7',
+    dealerCode: 'T-BLR-15',
+    verificationStatus: VerificationStatus.VERIFIED,
+    trustScore: 85,
+    branches: [{ id: 'br-8', name: 'Whitefield', address: 'ITPL Main Road', city: 'Bengaluru' }],
+    reputation: {
+      employeeSatisfaction: 4.3,
+      onTimeSalary: 'ALWAYS',
+      disputeRate: 3,
+      incidentApprovalRate: 96,
+      raterCredibility: 'HIGH',
+      verificationDate: '2023-12-05'
+    },
+    status: OrgStatus.ACTIVE
+  },
+  {
+    id: 'org-6',
+    name: 'Velocity Kia',
+    type: 'DEALER',
+    gstin: '33AAVKI2345D1Z9',
+    dealerCode: 'K-CHE-21',
+    verificationStatus: VerificationStatus.VERIFIED,
+    trustScore: 78,
+    branches: [{ id: 'br-9', name: 'OMR Branch', address: 'Old Mahabalipuram Road', city: 'Chennai' }],
+    reputation: {
+      employeeSatisfaction: 3.9,
+      onTimeSalary: 'USUALLY',
+      disputeRate: 8,
+      incidentApprovalRate: 90,
+      raterCredibility: 'MEDIUM',
+      verificationDate: '2024-01-20'
+    },
+    status: OrgStatus.ACTIVE
+  },
+  {
+    id: 'org-7',
+    name: 'AutoPro Service Center',
+    type: 'WORKSHOP',
+    gstin: '29AAAAS6789E1Z2',
+    verificationStatus: VerificationStatus.VERIFIED,
+    trustScore: 72,
+    branches: [{ id: 'br-10', name: 'Koramangala Workshop', address: '80 Feet Road', city: 'Bengaluru' }],
+    reputation: {
+      employeeSatisfaction: 3.7,
+      onTimeSalary: 'USUALLY',
+      disputeRate: 10,
+      incidentApprovalRate: 87,
+      raterCredibility: 'MEDIUM',
+      verificationDate: '2023-10-15'
+    },
+    status: OrgStatus.ACTIVE
+  },
+  {
+    id: 'org-8',
+    name: 'Sunset Automotive',
+    type: 'DEALER',
+    gstin: '27AASAU3456F1Z4',
+    dealerCode: 'M-PUN-09',
+    verificationStatus: VerificationStatus.PENDING,
+    trustScore: 65,
+    branches: [{ id: 'br-11', name: 'Hinjewadi', address: 'Phase 1', city: 'Pune' }],
+    reputation: {
+      employeeSatisfaction: 3.4,
+      onTimeSalary: 'SOMETIMES',
+      disputeRate: 15,
+      incidentApprovalRate: 80,
+      raterCredibility: 'MEDIUM',
+      verificationDate: '2024-03-01'
+    },
+    status: OrgStatus.ACTIVE
+  },
+  {
+    id: 'org-9',
+    name: 'Global Auto House',
+    type: 'BOTH',
+    gstin: '29AAGAH7890G1Z5',
+    dealerCode: 'H-BLR-22',
+    verificationStatus: VerificationStatus.VERIFIED,
+    trustScore: 81,
+    branches: [
+      { id: 'br-12', name: 'Marathahalli', address: 'Outer Ring Road', city: 'Bengaluru' },
+      { id: 'br-13', name: 'Electronic City', address: 'Hosur Road', city: 'Bengaluru' }
+    ],
+    reputation: {
+      employeeSatisfaction: 4.0,
+      onTimeSalary: 'ALWAYS',
+      disputeRate: 5,
+      incidentApprovalRate: 93,
+      raterCredibility: 'HIGH',
+      verificationDate: '2023-09-12'
+    },
+    status: OrgStatus.ACTIVE
+  },
+  {
+    id: 'org-10',
+    name: 'Shady Motors Ltd',
+    type: 'DEALER',
+    gstin: '29BADSH1111H1Z6',
+    dealerCode: 'X-DEL-99',
+    verificationStatus: VerificationStatus.REJECTED,
+    trustScore: 15,
+    branches: [{ id: 'br-14', name: 'Closed Branch', address: 'Unknown', city: 'Delhi' }],
+    reputation: {
+      employeeSatisfaction: 1.5,
+      onTimeSalary: 'POOR',
+      disputeRate: 75,
+      incidentApprovalRate: 10,
+      raterCredibility: 'LOW',
+      verificationDate: '2024-04-10'
+    },
+    status: OrgStatus.BANNED
   }
 ];
 
@@ -214,12 +381,33 @@ export const MOCK_REVIEWS: Record<string, EmployerReview[]> = {
       role: 'Senior Sales Executive',
       startDate: '2022-01-10',
       endDate: null,
-      type: ReviewType.EXIT,
+      type: ReviewType.MILESTONE,
+      milestoneType: MilestoneType.PROMOTION,
       ratings: { attendance: 5, sopCompliance: 5, workQuality: 4, customerHandling: 5, integrity: 5 },
       rehireEligible: 'YES',
       feedback: 'Excellent sales performance. Very disciplined with showroom SOPs.',
       status: VerificationStatus.VERIFIED,
       dateSubmitted: '2024-02-15'
+    },
+    {
+      id: 'rev-old-1',
+      employeeId: 'emp-1',
+      orgId: 'org-2',
+      orgName: 'Bimal Maruti',
+      orgVerified: true,
+      reviewerName: 'Rajesh Gupta',
+      reviewerRole: 'Sales Manager',
+      reviewerVerified: true,
+      role: 'Junior Sales Executive',
+      startDate: '2019-06-01',
+      endDate: '2021-12-31',
+      type: ReviewType.EXIT,
+      ratings: { attendance: 5, sopCompliance: 5, workQuality: 4, customerHandling: 4, integrity: 5 },
+      rehireEligible: 'YES',
+      feedback: 'Rahul started his career with us and showed immense growth. Extremely reliable and honest. Left for a senior opportunity.',
+      exitReason: ExitReason.BETTER_OPPORTUNITY,
+      status: VerificationStatus.VERIFIED,
+      dateSubmitted: '2022-01-05'
     }
   ],
   'emp-2': [
@@ -253,6 +441,70 @@ export const MOCK_REVIEWS: Record<string, EmployerReview[]> = {
         status: 'APPROVED'
       },
       employeeResponse: 'The inventory discrepancy was a clerical error in the old system which has since been rectified.'
+    }
+  ],
+  'emp-3': [
+    {
+      id: 'rev-3a',
+      employeeId: 'emp-3',
+      orgId: 'org-2',
+      orgName: 'Bimal Maruti',
+      orgVerified: true,
+      reviewerName: 'Anita Rao',
+      reviewerRole: 'General Manager',
+      reviewerVerified: true,
+      role: 'Service Advisor',
+      startDate: '2023-05-15',
+      endDate: '2024-02-28',
+      type: ReviewType.EXIT,
+      ratings: { attendance: 5, sopCompliance: 4, workQuality: 4, customerHandling: 5, integrity: 5 },
+      rehireEligible: 'YES',
+      feedback: 'Kiran is excellent with customers. Resigned to pursue part-time MBA. Very professional exit.',
+      exitReason: ExitReason.RESIGNATION,
+      status: VerificationStatus.VERIFIED,
+      dateSubmitted: '2024-03-01'
+    },
+    {
+      id: 'rev-3b',
+      employeeId: 'emp-3',
+      orgId: 'org-1',
+      orgName: 'Advaith Hyundai',
+      orgVerified: true,
+      reviewerName: 'Suresh Kumar',
+      reviewerRole: 'HR Head',
+      reviewerVerified: true,
+      role: 'Junior Advisor',
+      startDate: '2022-01-10',
+      endDate: '2023-04-30',
+      type: ReviewType.EXIT,
+      ratings: { attendance: 5, sopCompliance: 5, workQuality: 4, customerHandling: 4, integrity: 5 },
+      rehireEligible: 'YES',
+      feedback: 'Great learner. Moved to Bimal for a senior role. Recommended.',
+      exitReason: ExitReason.BETTER_OPPORTUNITY,
+      status: VerificationStatus.VERIFIED,
+      dateSubmitted: '2023-05-05'
+    }
+  ],
+  'emp-4': [
+    {
+      id: 'rev-4a',
+      employeeId: 'emp-4',
+      orgId: 'org-1',
+      orgName: 'Advaith Hyundai',
+      orgVerified: true,
+      reviewerName: 'Suresh Kumar',
+      reviewerRole: 'HR Head',
+      reviewerVerified: true,
+      role: 'Technician',
+      startDate: '2021-06-01',
+      endDate: '2023-12-15',
+      type: ReviewType.EXIT,
+      ratings: { attendance: 4, sopCompliance: 4, workQuality: 5, customerHandling: 4, integrity: 5 },
+      rehireEligible: 'YES',
+      feedback: 'Highly skilled technician. Left on good terms to relocate to Mumbai. We would happily rehire him.',
+      exitReason: ExitReason.RESIGNATION,
+      status: VerificationStatus.VERIFIED,
+      dateSubmitted: '2023-12-20'
     }
   ],
   'emp-5': [
@@ -350,6 +602,7 @@ export const MOCK_REVIEWS: Record<string, EmployerReview[]> = {
       dateSubmitted: '2024-02-28'
     }
   ],
+
   'emp-8': [
     {
       id: 'rev-8',
@@ -404,7 +657,8 @@ export const MOCK_EMPLOYEES: EmployeeProfile[] = [
     currentAddress: { house: '201', street: 'MG Road', area: 'Indiranagar', city: 'Bengaluru', state: 'Karnataka', pincode: '560038' },
     overallRating: 4.8,
     incidentCount: 0,
-    onboardingStep: 5
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.VERIFIED_ACTIVE
   },
   {
     id: 'emp-2',
@@ -425,7 +679,8 @@ export const MOCK_EMPLOYEES: EmployeeProfile[] = [
     currentAddress: { house: '12', street: 'Palm St', area: 'Sec 45', city: 'Gurgaon', state: 'Haryana', pincode: '122003' },
     overallRating: 2.9,
     incidentCount: 1,
-    onboardingStep: 5
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.VERIFIED_ACTIVE
   },
   {
     id: 'emp-3',
@@ -446,7 +701,8 @@ export const MOCK_EMPLOYEES: EmployeeProfile[] = [
     currentAddress: { house: '88', street: 'Lake Road', area: 'Salt Lake', city: 'Kolkata', state: 'West Bengal', pincode: '700064' },
     overallRating: 3.5,
     incidentCount: 0,
-    onboardingStep: 5
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.PENDING_EMPLOYEE_CONFIRMATION
   },
   {
     id: 'emp-4',
@@ -467,7 +723,8 @@ export const MOCK_EMPLOYEES: EmployeeProfile[] = [
     currentAddress: { house: '44', street: 'Park Street', area: 'Bandra', city: 'Mumbai', state: 'Maharashtra', pincode: '400050' },
     overallRating: 4.2,
     incidentCount: 0,
-    onboardingStep: 5
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.EXITED
   },
   {
     id: 'emp-5',
@@ -488,7 +745,8 @@ export const MOCK_EMPLOYEES: EmployeeProfile[] = [
     currentAddress: { house: '67', street: 'Jubilee Hills', area: 'Film Nagar', city: 'Hyderabad', state: 'Telangana', pincode: '500033' },
     overallRating: 4.9,
     incidentCount: 0,
-    onboardingStep: 5
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.VERIFIED_ACTIVE
   },
   {
     id: 'emp-6',
@@ -509,7 +767,8 @@ export const MOCK_EMPLOYEES: EmployeeProfile[] = [
     currentAddress: { house: '23', street: 'Model Town', area: 'Phase 1', city: 'Delhi', state: 'Delhi', pincode: '110009' },
     overallRating: 1.8,
     incidentCount: 3,
-    onboardingStep: 5
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.EXITED
   },
   {
     id: 'emp-7',
@@ -530,7 +789,8 @@ export const MOCK_EMPLOYEES: EmployeeProfile[] = [
     currentAddress: { house: '156', street: 'SG Highway', area: 'Bopal', city: 'Ahmedabad', state: 'Gujarat', pincode: '380058' },
     overallRating: 4.5,
     incidentCount: 0,
-    onboardingStep: 5
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.VERIFIED_ACTIVE
   },
   {
     id: 'emp-8',
@@ -551,6 +811,781 @@ export const MOCK_EMPLOYEES: EmployeeProfile[] = [
     currentAddress: { house: '9', street: 'Commercial St', area: 'Shivajinagar', city: 'Bengaluru', state: 'Karnataka', pincode: '560001' },
     overallRating: 2.1,
     incidentCount: 2,
-    onboardingStep: 5
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.EXITED
+  },
+  {
+    id: 'emp-9',
+    euid: 'EUID-3K7P-44MN',
+    fullName: 'Priya Nair',
+    email: 'priya.nair@email.com',
+    phone: '+91 91234 56789',
+    dateOfBirth: '1993-06-15',
+    summary: 'Experienced Sales Executive with 5+ years in automotive sales. Excellent communication and negotiation skills.',
+    onboardingComplete: true,
+    skills: ['Sales', 'Customer Relations', 'Product Knowledge', 'Negotiation'],
+    panVerified: true,
+    panLast4: '7890',
+    panName: 'PRIYA KUMARI NAIR',
+    aadhaarVerified: true,
+    aadhaarName: 'Priya Kumari Nair',
+    addressVerified: true,
+    currentAddress: { house: '45', street: 'MG Road', area: 'Indiranagar', city: 'Bengaluru', state: 'Karnataka', pincode: '560038' },
+    overallRating: 4.7,
+    incidentCount: 0,
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.VERIFIED_ACTIVE
+  },
+  {
+    id: 'emp-10',
+    euid: 'EUID-8R2S-77QW',
+    fullName: 'Vikram Singh',
+    email: 'vikram.singh@email.com',
+    phone: '+91 92345 67890',
+    dateOfBirth: '1990-09-20',
+    summary: 'Senior Technician with expertise in luxury car repairs and maintenance. Certified in multiple brands.',
+    onboardingComplete: true,
+    skills: ['Diagnostics', 'Engine Repair', 'Electrical Systems', 'Luxury Cars'],
+    panVerified: true,
+    panLast4: '2345',
+    panName: 'VIKRAM SINGH CHAUHAN',
+    aadhaarVerified: true,
+    aadhaarName: 'Vikram Singh Chauhan',
+    addressVerified: true,
+    currentAddress: { house: '78', street: 'Carter Road', area: 'Bandra', city: 'Mumbai', state: 'Maharashtra', pincode: '400050' },
+    overallRating: 4.8,
+    incidentCount: 0,
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.VERIFIED_ACTIVE
+  },
+  {
+    id: 'emp-11',
+    euid: 'EUID-9T3U-88VX',
+    fullName: 'Anjali Reddy',
+    email: 'anjali.reddy@email.com',
+    phone: '+91 93456 78901',
+    dateOfBirth: '1995-12-10',
+    summary: 'Dynamic Service Advisor specializing in customer satisfaction and service efficiency.',
+    onboardingComplete: true,
+    skills: ['Service Advisory', 'Customer Care', 'Process Improvement', 'Team Leadership'],
+    panVerified: true,
+    panLast4: '5678',
+    panName: 'ANJALI REDDY',
+    aadhaarVerified: false,
+    aadhaarName: 'Anjali Reddy',
+    addressVerified: true,
+    currentAddress: { house: '22', street: 'Jubilee Hills', area: 'Sector 3', city: 'Hyderabad', state: 'Telangana', pincode: '500033' },
+    overallRating: 4.4,
+    incidentCount: 0,
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.VERIFIED_ACTIVE
+  },
+  {
+    id: 'emp-12',
+    euid: 'EUID-1W4Y-99ZA',
+    fullName: 'Rajesh Kumar',
+    email: 'rajesh.kumar@email.com',
+    phone: '+91 94567 89012',
+    dateOfBirth: '1987-04-05',
+    summary: 'Parts Manager with 8 years experience in inventory management and supplier relations.',
+    onboardingComplete: true,
+    skills: ['Inventory Management', 'Supplier Relations', 'Parts Ordering', 'Cost Control'],
+    panVerified: true,
+    panLast4: '9012',
+    panName: 'RAJESH KUMAR SHARMA',
+    aadhaarVerified: true,
+    aadhaarName: 'Rajesh Kumar Sharma',
+    addressVerified: true,
+    currentAddress: { house: '56', street: 'Anna Nagar', area: 'West', city: 'Chennai', state: 'Tamil Nadu', pincode: '600040' },
+    overallRating: 4.2,
+    incidentCount: 0,
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.VERIFIED_ACTIVE
+  },
+  {
+    id: 'emp-13',
+    euid: 'EUID-2X5Z-00BC',
+    fullName: 'Sneha Patel',
+    email: 'sneha.patel@email.com',
+    phone: '+91 95678 90123',
+    dateOfBirth: '1992-08-18',
+    summary: 'Workshop Manager overseeing daily operations and quality control. Strong leadership abilities.',
+    onboardingComplete: true,
+    skills: ['Workshop Management', 'Quality Control', 'Team Management', 'Process Optimization'],
+    panVerified: true,
+    panLast4: '3456',
+    panName: 'SNEHA DILIP PATEL',
+    aadhaarVerified: true,
+    aadhaarName: 'Sneha Dilip Patel',
+    addressVerified: true,
+    currentAddress: { house: '89', street: 'SG Highway', area: 'Makarba', city: 'Ahmedabad', state: 'Gujarat', pincode: '380051' },
+    overallRating: 4.6,
+    incidentCount: 0,
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.VERIFIED_ACTIVE
+  },
+  {
+    id: 'emp-14',
+    euid: 'EUID-3Y6A-11DE',
+    fullName: 'Mohammed Farooq',
+    email: 'mohammed.farooq@email.com',
+    phone: '+91 96789 01234',
+    dateOfBirth: '1991-11-25',
+    summary: 'Body Shop Specialist with expertise in collision repair and painting. Detail-oriented professional.',
+    onboardingComplete: true,
+    skills: ['Collision Repair', 'Painting', 'Denting', 'Quality Finishing'],
+    panVerified: false,
+    panLast4: '6789',
+    panName: 'MOHAMMED FAROOQ ALI',
+    aadhaarVerified: true,
+    aadhaarName: 'Mohammed Farooq Ali',
+    addressVerified: false,
+    currentAddress: { house: '34', street: 'MG Road', area: 'Camp', city: 'Pune', state: 'Maharashtra', pincode: '411001' },
+    overallRating: 3.9,
+    incidentCount: 0,
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.VERIFIED_ACTIVE
+  },
+  {
+    id: 'emp-15',
+    euid: 'EUID-4Z7B-22FG',
+    fullName: 'Deepa Iyer',
+    email: 'deepa.iyer@email.com',
+    phone: '+91 97890 12345',
+    dateOfBirth: '1994-03-30',
+    summary: 'Finance and Insurance specialist helping customers with loan and insurance options.',
+    onboardingComplete: true,
+    skills: ['Finance', 'Insurance', 'Customer Advisory', 'Documentation'],
+    panVerified: true,
+    panLast4: '0123',
+    panName: 'DEEPA RAMESH IYER',
+    aadhaarVerified: true,
+    aadhaarName: 'Deepa Ramesh Iyer',
+    addressVerified: true,
+    currentAddress: { house: '67', street: 'Residency Road', area: 'Richmond Town', city: 'Bengaluru', state: 'Karnataka', pincode: '560025' },
+    overallRating: 4.5,
+    incidentCount: 0,
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.VERIFIED_ACTIVE
+  },
+  {
+    id: 'emp-16',
+    euid: 'EUID-5A8C-33HI',
+    fullName: 'Arjun Malhotra',
+    email: 'arjun.malhotra@email.com',
+    phone: '+91 98901 23456',
+    dateOfBirth: '1989-07-12',
+    summary: 'Digital Marketing Manager handling online presence and customer engagement for dealership.',
+    onboardingComplete: true,
+    skills: ['Digital Marketing', 'Social Media', 'SEO', 'Content Strategy'],
+    panVerified: true,
+    panLast4: '4567',
+    panName: 'ARJUN MALHOTRA',
+    aadhaarVerified: true,
+    aadhaarName: 'Arjun Malhotra',
+    addressVerified: true,
+    currentAddress: { house: '123', street: 'Golf Course Road', area: 'DLF Phase 4', city: 'Gurgaon', state: 'Haryana', pincode: '122009' },
+    overallRating: 4.3,
+    incidentCount: 0,
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.VERIFIED_ACTIVE
+  },
+  {
+    id: 'emp-17',
+    euid: 'EUID-6B9D-44JK',
+    fullName: 'Kavita Deshmukh',
+    email: 'kavita.deshmukh@email.com',
+    phone: '+91 99012 34567',
+    dateOfBirth: '1996-01-08',
+    summary: 'Junior Technician learning and supporting senior technicians in service operations.',
+    onboardingComplete: true,
+    skills: ['Basic Repairs', 'Oil Changes', 'Tire Service', 'Learning'],
+    panVerified: false,
+    panLast4: '7890',
+    panName: 'KAVITA DESHMUKH',
+    aadhaarVerified: false,
+    aadhaarName: 'Kavita Deshmukh',
+    addressVerified: true,
+    currentAddress: { house: '45', street: 'FC Road', area: 'Deccan', city: 'Pune', state: 'Maharashtra', pincode: '411004' },
+    overallRating: 3.6,
+    incidentCount: 0,
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.VERIFIED_ACTIVE
+  },
+  {
+    id: 'emp-18',
+    euid: 'EUID-7C0E-55LM',
+    fullName: 'Suresh Babu',
+    email: 'suresh.babu@email.com',
+    phone: '+91 90123 45678',
+    dateOfBirth: '1985-10-22',
+    summary: 'Veteran technician with 15 years experience. Known for solving complex mechanical issues.',
+    onboardingComplete: true,
+    skills: ['Advanced Diagnostics', 'Transmission Repair', 'Engine Overhaul', 'Mentoring'],
+    panVerified: true,
+    panLast4: '1234',
+    panName: 'SURESH BABU NAIR',
+    aadhaarVerified: true,
+    aadhaarName: 'Suresh Babu Nair',
+    addressVerified: true,
+    currentAddress: { house: '88', street: 'Kakkanad', area: 'Info Park', city: 'Kochi', state: 'Kerala', pincode: '682030' },
+    overallRating: 4.9,
+    incidentCount: 0,
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.VERIFIED_ACTIVE
+  },
+  {
+    id: 'emp-19',
+    euid: 'EUID-8D1F-66NO',
+    fullName: 'Pooja Gupta',
+    email: 'pooja.gupta@email.com',
+    phone: '+91 91234 56789',
+    dateOfBirth: '1993-05-17',
+    summary: 'CRM Executive managing customer database and ensuring customer satisfaction post-sale.',
+    onboardingComplete: true,
+    skills: ['CRM', 'Customer Service', 'Database Management', 'Follow-ups'],
+    panVerified: true,
+    panLast4: '5678',
+    panName: 'POOJA GUPTA',
+    aadhaarVerified: true,
+    aadhaarName: 'Pooja Gupta',
+    addressVerified: true,
+    currentAddress: { house: '99', street: 'Sector 18', area: 'Noida', city: 'Noida', state: 'Uttar Pradesh', pincode: '201301' },
+    overallRating: 4.1,
+    incidentCount: 0,
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.VERIFIED_ACTIVE
+  },
+  {
+    id: 'emp-20',
+    euid: 'EUID-9E2G-77PQ',
+    fullName: 'Ravi Shankar',
+    email: 'ravi.shankar@email.com',
+    phone: '+91 92345 67890',
+    dateOfBirth: '1988-02-28',
+    summary: 'Problematic employee with history of attendance and behavioral issues.',
+    onboardingComplete: true,
+    skills: ['Basic Service', 'Customer Interaction'],
+    panVerified: true,
+    panLast4: '9012',
+    panName: 'RAVI SHANKAR MISHRA',
+    aadhaarVerified: true,
+    aadhaarName: 'Ravi Shankar Mishra',
+    addressVerified: true,
+    currentAddress: { house: '12', street: 'Old City', area: 'Charminar', city: 'Hyderabad', state: 'Telangana', pincode: '500002' },
+    overallRating: 2.3,
+    incidentCount: 3,
+    onboardingStep: 5,
+    status: EmploymentLinkStatus.VERIFIED_ACTIVE
+  }
+];
+
+export const MOCK_TICKETS: SupportTicket[] = [
+  {
+    id: 'TICK-101',
+    type: SupportTicketType.RELEASE_REQUEST,
+    subjectId: 'emp-1',
+    subjectName: 'Rahul Sharma',
+    requesterId: 'emp-1',
+    requesterName: 'Rahul Sharma',
+    reason: 'Org creator unreachable for 30 days. Need to join new organization.',
+    evidence: ['hash_id_card_001', 'hash_last_payslip_002'],
+    status: TicketStatus.OPEN,
+    priority: 'HIGH',
+    createdAt: new Date(Date.now() - 86400000).toISOString(),
+    updatedAt: new Date(Date.now() - 86400000).toISOString(),
+    auditLog: []
+  },
+  {
+    id: 'TICK-102',
+    type: SupportTicketType.ORG_CLOSURE,
+    subjectId: 'org-2',
+    subjectName: 'Bimal Maruti',
+    requesterId: 'hr-1',
+    requesterName: 'Anita Rao',
+    reason: 'Business operations ceasing permanently.',
+    evidence: ['hash_closure_deed_003'],
+    status: TicketStatus.IN_REVIEW,
+    priority: 'NORMAL',
+    createdAt: new Date(Date.now() - 172800000).toISOString(),
+    updatedAt: new Date(Date.now() - 43200000).toISOString(),
+    auditLog: [
+      {
+        adminId: 'admin-1',
+        action: 'Review Started',
+        timestamp: new Date(Date.now() - 43200000).toISOString(),
+        comment: 'Verifying legal documents.'
+      }
+    ]
+  },
+  {
+    id: 'TICK-103',
+    type: SupportTicketType.RELEASE_REQUEST,
+    subjectId: 'emp-12',
+    subjectName: 'Rajesh Kumar',
+    requesterId: 'emp-12',
+    requesterName: 'Rajesh Kumar',
+    reason: 'Requesting release to join new opportunity. All notice period served.',
+    evidence: ['hash_resignation_letter', 'hash_clearance_form'],
+    status: TicketStatus.OPEN,
+    priority: 'NORMAL',
+    createdAt: new Date(Date.now() - 172800000).toISOString(),
+    updatedAt: new Date(Date.now() - 172800000).toISOString(),
+    auditLog: []
+  },
+  {
+    id: 'TICK-104',
+    type: SupportTicketType.DISPUTE,
+    subjectId: 'emp-7',
+    subjectName: 'Vishal Rao',
+    requesterId: 'emp-7',
+    requesterName: 'Vishal Rao',
+    reason: 'Disputing negative review. Claims of theft are false and defamatory.',
+    evidence: ['hash_police_clearance', 'hash_character_certificate'],
+    status: TicketStatus.IN_REVIEW,
+    priority: 'HIGH',
+    createdAt: new Date(Date.now() - 259200000).toISOString(),
+    updatedAt: new Date(Date.now() - 86400000).toISOString(),
+    auditLog: [
+      {
+        adminId: 'admin-1',
+        action: 'Status Update',
+        timestamp: new Date(Date.now() - 86400000).toISOString(),
+        comment: 'Escalated to legal team for review.'
+      }
+    ]
+  },
+  {
+    id: 'TICK-105',
+    type: SupportTicketType.TRANSFER_VERIFICATION,
+    subjectId: 'emp-10',
+    subjectName: 'Vikram Singh',
+    requesterId: 'org-4',
+    requesterName: 'Elite Honda Motors',
+    reason: 'Verifying transfer from previous employer. Need employment history confirmation.',
+    evidence: ['hash_offer_letter', 'hash_experience_letter'],
+    status: TicketStatus.OPEN,
+    priority: 'NORMAL',
+    createdAt: new Date(Date.now() - 432000000).toISOString(),
+    updatedAt: new Date(Date.now() - 432000000).toISOString(),
+    auditLog: []
+  },
+  {
+    id: 'TICK-106',
+    type: SupportTicketType.ORG_CLOSURE,
+    subjectId: 'org-8',
+    subjectName: 'Sunset Automotive',
+    requesterId: 'owner-8',
+    requesterName: 'Sunset Auto Owner',
+    reason: 'Business shutting down due to financial issues. Request closure of all records.',
+    evidence: ['hash_closure_notice', 'hash_final_audit'],
+    status: TicketStatus.OPEN,
+    priority: 'HIGH',
+    createdAt: new Date(Date.now() - 518400000).toISOString(),
+    updatedAt: new Date(Date.now() - 518400000).toISOString(),
+    auditLog: []
+  },
+  {
+    id: 'TICK-107',
+    type: SupportTicketType.RELEASE_REQUEST,
+    subjectId: 'emp-15',
+    subjectName: 'Deepa Iyer',
+    requesterId: 'emp-15',
+    requesterName: 'Deepa Iyer',
+    reason: 'Requesting release for higher studies abroad. All dues cleared.',
+    evidence: ['hash_admission_letter', 'hash_resignation'],
+    status: TicketStatus.APPROVED,
+    priority: 'NORMAL',
+    createdAt: new Date(Date.now() - 604800000).toISOString(),
+    updatedAt: new Date(Date.now() - 345600000).toISOString(),
+    auditLog: [
+      {
+        adminId: 'admin-1',
+        action: 'Approved',
+        timestamp: new Date(Date.now() - 345600000).toISOString(),
+        comment: 'All clearances verified. Approved release request.'
+      }
+    ]
+  },
+  {
+    id: 'TICK-108',
+    type: SupportTicketType.DISPUTE,
+    subjectId: 'emp-20',
+    subjectName: 'Ravi Shankar',
+    requesterId: 'emp-20',
+    requesterName: 'Ravi Shankar',
+    reason: 'Disputing incident reports. Claims reports are exaggerated.',
+    evidence: ['hash_witness_statements'],
+    status: TicketStatus.REJECTED,
+    priority: 'NORMAL',
+    createdAt: new Date(Date.now() - 691200000).toISOString(),
+    updatedAt: new Date(Date.now() - 432000000).toISOString(),
+    auditLog: [
+      {
+        adminId: 'admin-1',
+        action: 'Rejected',
+        timestamp: new Date(Date.now() - 432000000).toISOString(),
+        comment: 'Multiple independent reports confirm incidents. Dispute rejected.'
+      }
+    ]
+  },
+  {
+    id: 'TICK-109',
+    type: SupportTicketType.TRANSFER_VERIFICATION,
+    subjectId: 'emp-11',
+    subjectName: 'Anjali Reddy',
+    requesterId: 'org-5',
+    requesterName: 'Premier Toyota',
+    reason: 'Background verification for new hire. Checking previous employment records.',
+    evidence: ['hash_bgv_form', 'hash_consent_form'],
+    status: TicketStatus.IN_REVIEW,
+    priority: 'NORMAL',
+    createdAt: new Date(Date.now() - 777600000).toISOString(),
+    updatedAt: new Date(Date.now() - 518400000).toISOString(),
+    auditLog: [
+      {
+        adminId: 'admin-1',
+        action: 'Review Started',
+        timestamp: new Date(Date.now() - 518400000).toISOString(),
+        comment: 'Contacted previous employer for verification.'
+      }
+    ]
+  },
+  {
+    id: 'TICK-110',
+    type: SupportTicketType.RELEASE_REQUEST,
+    subjectId: 'emp-14',
+    subjectName: 'Mohammed Farooq',
+    requesterId: 'emp-14',
+    requesterName: 'Mohammed Farooq',
+    reason: 'Health reasons require relocation to hometown. Requesting early release.',
+    evidence: ['hash_medical_certificate', 'hash_doctor_note'],
+    status: TicketStatus.OPEN,
+    priority: 'HIGH',
+    createdAt: new Date(Date.now() - 864000000).toISOString(),
+    updatedAt: new Date(Date.now() - 864000000).toISOString(),
+    auditLog: []
+  },
+  {
+    id: 'TICK-111',
+    type: SupportTicketType.DISPUTE,
+    subjectId: 'org-10',
+    subjectName: 'Shady Motors Ltd',
+    requesterId: 'owner-10',
+    requesterName: 'Shady Motors Owner',
+    reason: 'Disputing ban status. Claims complaints were from competitors.',
+    evidence: ['hash_legal_notice'],
+    status: TicketStatus.IN_REVIEW,
+    priority: 'CRITICAL',
+    createdAt: new Date(Date.now() - 950400000).toISOString(),
+    updatedAt: new Date(Date.now() - 691200000).toISOString(),
+    auditLog: [
+      {
+        adminId: 'admin-1',
+        action: 'Under Legal Review',
+        timestamp: new Date(Date.now() - 691200000).toISOString(),
+        comment: 'Forwarded to legal department. Multiple complaints verified.'
+      }
+    ]
+  },
+  {
+    id: 'TICK-112',
+    type: SupportTicketType.TRANSFER_VERIFICATION,
+    subjectId: 'emp-9',
+    subjectName: 'Priya Nair',
+    requesterId: 'org-4',
+    requesterName: 'Elite Honda Motors',
+    reason: 'Verifying employment credentials for potential hire.',
+    evidence: ['hash_resume', 'hash_references'],
+    status: TicketStatus.APPROVED,
+    priority: 'NORMAL',
+    createdAt: new Date(Date.now() - 1036800000).toISOString(),
+    updatedAt: new Date(Date.now() - 777600000).toISOString(),
+    auditLog: [
+      {
+        adminId: 'admin-1',
+        action: 'Verified and Approved',
+        timestamp: new Date(Date.now() - 777600000).toISOString(),
+        comment: 'All credentials verified successfully.'
+      }
+    ]
+  }
+];
+
+export const MOCK_ADMIN_ACTIONS: AdminAction[] = [
+  {
+    id: 'act-001',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'VERIFY',
+    entityType: 'EMPLOYEE',
+    entityId: 'emp-1',
+    timestamp: new Date(Date.now() - 7200000).toISOString(),
+    details: 'Manually verified PAN for Rahul Sharma',
+    metadata: { verificationType: 'PAN', previousStatus: false }
+  },
+  {
+    id: 'act-002',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'UPDATE',
+    entityType: 'ORGANIZATION',
+    entityId: 'org-3',
+    timestamp: new Date(Date.now() - 86400000).toISOString(),
+    details: 'Changed organization status to BANNED for Fraudulent Dealer X',
+    metadata: { oldStatus: 'ACTIVE', newStatus: 'BANNED', reason: 'Multiple fraud complaints' }
+  },
+  {
+    id: 'act-003',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'UPDATE',
+    entityType: 'REVIEW',
+    entityId: 'rev-2',
+    timestamp: new Date(Date.now() - 172800000).toISOString(),
+    details: 'Flagged review as fraudulent - duplicate feedback detected',
+    metadata: { flagReason: 'Duplicate content', reviewEmployeeId: 'emp-2' }
+  },
+  {
+    id: 'act-004',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'VERIFY',
+    entityType: 'EMPLOYEE',
+    entityId: 'emp-5',
+    timestamp: new Date(Date.now() - 259200000).toISOString(),
+    details: 'Verified Aadhaar for Priya Reddy',
+    metadata: { verificationType: 'AADHAAR' }
+  },
+  {
+    id: 'act-005',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'UPDATE',
+    entityType: 'TICKET',
+    entityId: 'TICK-102',
+    timestamp: new Date(Date.now() - 43200000).toISOString(),
+    details: 'Approved organization closure ticket for Bimal Maruti',
+    metadata: { decision: 'APPROVED', comment: 'Documents verified successfully' }
+  },
+  {
+    id: 'act-006',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'DELETE',
+    entityType: 'REVIEW',
+    entityId: 'rev-spam-1',
+    timestamp: new Date(Date.now() - 345600000).toISOString(),
+    details: 'Deleted spam review - automated bot detection',
+    metadata: { reason: 'Spam/Bot Activity', reviewerName: 'Fake Reviewer' }
+  },
+  {
+    id: 'act-007',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'SUSPEND',
+    entityType: 'ORGANIZATION',
+    entityId: 'org-2',
+    timestamp: new Date(Date.now() - 432000000).toISOString(),
+    details: 'Temporarily suspended Bimal Maruti for investigation',
+    metadata: { reason: 'Pending dispute investigation', duration: '30 days' }
+  },
+  {
+    id: 'act-008',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'RESTORE',
+    entityType: 'ORGANIZATION',
+    entityId: 'org-2',
+    timestamp: new Date(Date.now() - 259200000).toISOString(),
+    details: 'Restored Bimal Maruti after investigation completed',
+    metadata: { reason: 'Dispute resolved in favor of organization' }
+  },
+  {
+    id: 'act-009',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'UPDATE',
+    entityType: 'EMPLOYEE',
+    entityId: 'emp-6',
+    timestamp: new Date(Date.now() - 518400000).toISOString(),
+    details: 'Updated trust score for Vikram Singh after fraud incident',
+    metadata: { oldScore: 3.2, newScore: 1.8, reason: 'Incident report approved' }
+  },
+  {
+    id: 'act-010',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'VERIFY',
+    entityType: 'EMPLOYEE',
+    entityId: 'emp-7',
+    timestamp: new Date(Date.now() - 604800000).toISOString(),
+    details: 'Verified address for Ananya Patel',
+    metadata: { verificationType: 'ADDRESS' }
+  },
+  {
+    id: 'act-011',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'CREATE',
+    entityType: 'ORGANIZATION',
+    entityId: 'org-9',
+    timestamp: new Date(Date.now() - 691200000).toISOString(),
+    details: 'Created new organization: Global Auto House',
+    metadata: { orgType: 'BOTH', initialTrustScore: 81 }
+  },
+  {
+    id: 'act-012',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'UPDATE',
+    entityType: 'TICKET',
+    entityId: 'TICK-107',
+    timestamp: new Date(Date.now() - 345600000).toISOString(),
+    details: 'Approved release request for Deepa Iyer',
+    metadata: { decision: 'APPROVED', ticketType: 'RELEASE_REQUEST' }
+  },
+  {
+    id: 'act-013',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'SUSPEND',
+    entityType: 'ORGANIZATION',
+    entityId: 'org-10',
+    timestamp: new Date(Date.now() - 777600000).toISOString(),
+    details: 'Suspended Shady Motors Ltd pending investigation',
+    metadata: { reason: 'Multiple fraud complaints', duration: 'Indefinite' }
+  },
+  {
+    id: 'act-014',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'DELETE',
+    entityType: 'REVIEW',
+    entityId: 'rev-fraud-1',
+    timestamp: new Date(Date.now() - 864000000).toISOString(),
+    details: 'Deleted fraudulent review - verified fake content',
+    metadata: { reason: 'Fake review', employeeId: 'emp-unknown' }
+  },
+  {
+    id: 'act-015',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'VERIFY',
+    entityType: 'EMPLOYEE',
+    entityId: 'emp-10',
+    timestamp: new Date(Date.now() - 950400000).toISOString(),
+    details: 'Verified PAN for Vikram Singh',
+    metadata: { verificationType: 'PAN' }
+  },
+  {
+    id: 'act-016',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'RESTORE',
+    entityType: 'EMPLOYEE',
+    entityId: 'emp-14',
+    timestamp: new Date(Date.now() - 1036800000).toISOString(),
+    details: 'Restored employee account after dispute resolution',
+    metadata: { previousStatus: 'SUSPENDED', reason: 'Dispute resolved favorably' }
+  },
+  {
+    id: 'act-017',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'UPDATE',
+    entityType: 'ORGANIZATION',
+    entityId: 'org-4',
+    timestamp: new Date(Date.now() - 1123200000).toISOString(),
+    details: 'Updated trust score for Elite Honda Motors',
+    metadata: { oldScore: 88, newScore: 92, reason: 'Consistent positive reviews' }
+  },
+  {
+    id: 'act-018',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'VERIFY',
+    entityType: 'EMPLOYEE',
+    entityId: 'emp-11',
+    timestamp: new Date(Date.now() - 1209600000).toISOString(),
+    details: 'Verified Aadhaar for Anjali Reddy',
+    metadata: { verificationType: 'AADHAAR' }
+  },
+  {
+    id: 'act-019',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'DELETE',
+    entityType: 'TICKET',
+    entityId: 'TICK-SPAM-001',
+    timestamp: new Date(Date.now() - 1296000000).toISOString(),
+    details: 'Deleted spam ticket - automated bot submission',
+    metadata: { reason: 'Spam/Bot', ticketType: 'INVALID' }
+  },
+  {
+    id: 'act-020',
+    adminId: 'admin-1',
+    adminName: 'TrustLink Admin',
+    action: 'UPDATE',
+    entityType: 'EMPLOYEE',
+    entityId: 'emp-20',
+    timestamp: new Date(Date.now() - 1382400000).toISOString(),
+    details: 'Updated incident count for Ravi Shankar - new behavioral incident reported',
+    metadata: { oldCount: 2, newCount: 3, incidentType: 'BEHAVIORAL' }
+  }
+];
+
+// Hiring Manager - Saved Candidates
+export const MOCK_SAVED_CANDIDATES: SavedCandidate[] = [
+  {
+    id: 'saved-1',
+    employeeId: 'emp-1',
+    savedBy: 'hiring-manager-1',
+    savedAt: new Date(Date.now() - 172800000).toISOString(),
+    notes: 'Excellent sales track record. 120% target achievement. Strong candidate for Senior Sales position.',
+    stage: CandidateStage.INTERVIEW_SCHEDULED,
+    priority: 'HIGH'
+  },
+  {
+    id: 'saved-2',
+    employeeId: 'emp-5',
+    savedBy: 'hiring-manager-1',
+    savedAt: new Date(Date.now() - 259200000).toISOString(),
+    notes: 'Award-winning sales manager. Best salesperson of 2023. Consider for Sales Manager role.',
+    stage: CandidateStage.SCREENING,
+    priority: 'HIGH'
+  },
+  {
+    id: 'saved-3',
+    employeeId: 'emp-7',
+    savedBy: 'hiring-manager-1',
+    savedAt: new Date(Date.now() - 86400000).toISOString(),
+    notes: 'Great customer relations skills. Highest satisfaction scores. Good for CRM role.',
+    stage: CandidateStage.IDENTIFIED,
+    priority: 'MEDIUM'
+  }
+];
+
+export const MOCK_CANDIDATE_NOTES: CandidateNote[] = [
+  {
+    id: 'note-1',
+    candidateId: 'emp-1',
+    authorName: 'Hiring Manager',
+    note: 'Reached out via email. Responsive and interested in discussing opportunities.',
+    timestamp: new Date(Date.now() - 86400000).toISOString()
+  },
+  {
+    id: 'note-2',
+    candidateId: 'emp-1',
+    authorName: 'HR Team',
+    note: 'Phone screening completed. Strong communication skills. Moving to next round.',
+    timestamp: new Date(Date.now() - 43200000).toISOString()
+  },
+  {
+    id: 'note-3',
+    candidateId: 'emp-5',
+    authorName: 'Hiring Manager',
+    note: 'Impressive profile. All verifications complete. High priority candidate.',
+    timestamp: new Date(Date.now() - 172800000).toISOString()
   }
 ];

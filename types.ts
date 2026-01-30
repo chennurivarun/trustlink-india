@@ -2,10 +2,9 @@
 export enum UserRole {
   EMPLOYEE = 'EMPLOYEE',
   DEALERSHIP_OWNER = 'DEALERSHIP_OWNER',
-  HR_ADMIN = 'HR_ADMIN',
-  HIRING_MANAGER = 'HIRING_MANAGER',
   VERIFIER = 'VERIFIER',
-  AUDITOR = 'AUDITOR'
+  AUDITOR = 'AUDITOR',
+  TRUSTLINK_ADMIN = 'TRUSTLINK_ADMIN'
 }
 
 export enum VerificationStatus {
@@ -18,12 +17,22 @@ export enum VerificationStatus {
   UNDER_REVIEW = 'UNDER_REVIEW'
 }
 
+export enum OrgStatus {
+  ACTIVE = 'ACTIVE',
+  CLOSING = 'CLOSING',
+  CLOSED = 'CLOSED',
+  BANNED = 'BANNED',
+  ARCHIVED = 'ARCHIVED'
+}
+
 export enum EmploymentLinkStatus {
   PENDING_EMPLOYEE_CONFIRMATION = 'PENDING_EMPLOYEE_CONFIRMATION',
   PENDING_HR_EVIDENCE = 'PENDING_HR_EVIDENCE',
   VERIFIED_ACTIVE = 'VERIFIED_ACTIVE',
   EXITED = 'EXITED',
-  EXITED_SYSTEM_CLOSED = 'EXITED_SYSTEM_CLOSED'
+  EXITED_SYSTEM_CLOSED = 'EXITED_SYSTEM_CLOSED',
+  ORPHANED_CLOSED = 'ORPHANED_CLOSED',
+  ORPHANED_SUPPORT = 'ORPHANED_SUPPORT'
 }
 
 export enum ReviewType {
@@ -72,6 +81,7 @@ export interface Organization {
   gstin?: string;
   dealerCode?: string;
   verificationStatus: VerificationStatus;
+  status: OrgStatus;
   trustScore: number;
   branches: Branch[];
   reputation: OrgReputation;
@@ -113,6 +123,7 @@ export interface EmployeeProfile {
   overallRating: number;
   incidentCount: number;
   onboardingStep: number;
+  status: EmploymentLinkStatus;
 }
 
 export interface EmployerReview {
@@ -207,4 +218,159 @@ export interface EmploymentRecord {
   startDate: string;
   endDate: string | null;
   status: VerificationStatus;
+}
+
+export interface AppNotification {
+  id: string;
+  title: string;
+  message: string;
+  type: 'INFO' | 'SUCCESS' | 'WARNING' | 'ALERT';
+  date: string;
+  read: boolean;
+  link?: string;
+}
+
+export interface DisputeRecord {
+  id: string;
+  reviewId: string;
+  employeeId: string;
+  orgId: string;
+  reason: string;
+  evidence?: string;
+  status: 'OPEN' | 'IN_REVIEW' | 'RESOLVED' | 'REJECTED';
+  dateSubmitted: string;
+}
+
+export enum SupportTicketType {
+  RELEASE_REQUEST = 'RELEASE_REQUEST',
+  ORG_CLOSURE = 'ORG_CLOSURE',
+  TRANSFER_VERIFICATION = 'TRANSFER_VERIFICATION',
+  DISPUTE = 'DISPUTE'
+}
+
+export enum TicketStatus {
+  OPEN = 'OPEN',
+  IN_REVIEW = 'IN_REVIEW',
+  APPROVED = 'APPROVED',
+  REJECTED = 'REJECTED'
+}
+
+export interface SupportTicket {
+  id: string;
+  type: SupportTicketType;
+  subjectId: string; // Employee ID or Org ID
+  subjectName: string;
+  requesterId: string;
+  requesterName: string;
+  reason: string;
+  evidence: string[]; // Hashes or URLs
+  status: TicketStatus;
+  priority: 'NORMAL' | 'HIGH' | 'CRITICAL';
+  createdAt: string;
+  updatedAt: string;
+  auditLog: {
+    adminId: string;
+    action: string;
+    timestamp: string;
+    comment: string;
+  }[];
+}
+
+// Admin-specific types
+export interface AdminAction {
+  id: string;
+  adminId: string;
+  adminName: string;
+  action: 'CREATE' | 'UPDATE' | 'DELETE' | 'VERIFY' | 'SUSPEND' | 'RESTORE';
+  entityType: 'EMPLOYEE' | 'ORGANIZATION' | 'REVIEW' | 'TICKET';
+  entityId: string;
+  timestamp: string;
+  details: string;
+  metadata?: Record<string, any>;
+}
+
+export interface SystemStats {
+  totalEmployees: number;
+  activeEmployees: number;
+  totalOrganizations: number;
+  activeOrganizations: number;
+  totalReviews: number;
+  pendingTickets: number;
+  averageTrustScore: number;
+  lastUpdated: string;
+}
+
+export enum AdminViewTab {
+  DASHBOARD = 'DASHBOARD',
+  EMPLOYEES = 'EMPLOYEES',
+  ORGANIZATIONS = 'ORGANIZATIONS',
+  REVIEWS = 'REVIEWS',
+  TICKETS = 'TICKETS',
+  ANALYTICS = 'ANALYTICS',
+  AUDIT_LOG = 'AUDIT_LOG',
+  SETTINGS = 'SETTINGS'
+}
+
+// Hiring Manager specific types
+export interface SavedCandidate {
+  id: string;
+  employeeId: string;
+  savedBy: string;
+  savedAt: string;
+  notes: string;
+  stage: CandidateStage;
+  priority: 'HIGH' | 'MEDIUM' | 'LOW';
+}
+
+export enum CandidateStage {
+  IDENTIFIED = 'IDENTIFIED',
+  SCREENING = 'SCREENING',
+  INTERVIEW_SCHEDULED = 'INTERVIEW_SCHEDULED',
+  INTERVIEWED = 'INTERVIEWED',
+  OFFER_EXTENDED = 'OFFER_EXTENDED',
+  HIRED = 'HIRED',
+  REJECTED = 'REJECTED'
+}
+
+export interface CandidateNote {
+  id: string;
+  candidateId: string;
+  authorName: string;
+  note: string;
+  timestamp: string;
+}
+
+export interface AdvancedSearchFilters {
+  minRating?: number;
+  maxRating?: number;
+  skills?: string[];
+  city?: string;
+  maxIncidents?: number;
+  verificationStatus?: ('PAN' | 'AADHAAR' | 'ADDRESS')[];
+  employmentStatus?: EmploymentLinkStatus[];
+}
+
+// System Verifier specific types
+export interface TicketAssignment {
+  ticketId: string;
+  assignedTo: string;
+  assignedBy: string;
+  assignedAt: string;
+}
+
+export interface TicketSLA {
+  ticketId: string;
+  createdAt: string;
+  targetResolutionTime: number; // in hours
+  isOverdue: boolean;
+  hoursRemaining: number;
+}
+
+export interface VerificationReport {
+  period: string;
+  totalTickets: number;
+  approvedTickets: number;
+  rejectedTickets: number;
+  averageResolutionTime: number;
+  overdueTickets: number;
 }
